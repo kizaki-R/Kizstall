@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizstall — Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5a5a5a;
+    --line: #e2e2e2; --accent: #1E5AA8; --card: #f6f8fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --fg: #e8e8e8; --muted: #a0a0a0;
+      --line: #2a2e33; --accent: #7fb0ee; --card: #191d22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 3rem 1.25rem 5rem; background: var(--bg); color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+    line-height: 1.75; -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; font-weight: 600; margin: 0 0 .25rem; }
+  h2 { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 .5rem; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 2rem; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 1rem 1.25rem; margin: 1.25rem 0;
+  }
+  .card p { margin: .35rem 0; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 3.5rem 0; }
+  footer { color: var(--muted); font-size: .9rem; margin-top: 3rem; }
+  code {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 5px; padding: .1rem .35rem; font-size: .9em;
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Kizstall 隱私權政策</h1>
+  <p class="sub">KizakiWorks · 最後更新:2026 年 11 月 30 日</p>
+
+  <div class="card">
+    <p><strong>KizakiWorks 不會透過 Kizstall 收集任何個人資料。</strong></p>
+    <p>Kizstall 的 <code>AndroidManifest.xml</code> 完全不聲明
+       <code>android.permission.INTERNET</code>,因此 Android 系統禁止本應用程式建立任何網路連線,
+       它自己無法上傳任何資料;它也不參與 Android 的系統備份。</p>
+  </div>
+
+  <h2>本應用程式不做的事</h2>
+  <ul>
+    <li>不收集個人資訊、裝置識別碼或使用統計</li>
+    <li>不含廣告、分析工具或追蹤器</li>
+    <li>不上傳你選擇的安裝包或其中任何內容</li>
+    <li>不把資料分享給任何第三方</li>
+  </ul>
+
+  <h2>本應用程式使用的權限</h2>
+  <ul>
+    <li><strong>安裝未知應用程式</strong>(<code>REQUEST_INSTALL_PACKAGES</code>)——
+        核心功能。用於安裝你選擇的安裝包。</li>
+    <li><strong>要求解除安裝</strong>(<code>REQUEST_DELETE_PACKAGES</code>)——
+        用於移除你在「已安裝 App」中選擇的應用程式。</li>
+    <li><strong>前景服務</strong>(<code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_DATA_SYNC</code>)——
+        安裝或匯出大型檔案期間維持流程存活,避免你切換到其他 App 時中斷。</li>
+    <li><strong>通知</strong>(<code>POST_NOTIFICATIONS</code>)——
+        顯示安裝與匯出進度。</li>
+    <li><strong>讀取外部儲存空間</strong>(<code>READ_EXTERNAL_STORAGE</code>,僅 Android 12L 以下)——
+        讀取舊版檔案管理器傳入的安裝包。</li>
+    <li><strong>Shizuku</strong>(<code>moe.shizuku.manager.permission.API_V23</code>)——
+        僅在你選用 Shizuku 引擎並授權時使用。</li>
+  </ul>
+
+  <h2>安裝引擎</h2>
+  <ul>
+    <li><strong>標準引擎(預設)</strong>——安裝與解除安裝都由 Android 的確認視窗把關。</li>
+    <li><strong>Shizuku、Root 引擎(選用)</strong>——只有在你主動選用並授權後才會使用。
+        安裝與解除安裝以該授權執行,不一定出現系統確認視窗;解除安裝前,Kizstall 會先列出項目請你確認。
+        這些授權用於安裝、解除安裝與放置資料檔(OBB);Root 另用於確認授權狀態,
+        以及在你開啟時把 Kizstall 設為預設安裝器。</li>
+  </ul>
+  <p>部分進階安裝選項會放寬系統的檢查(例如允許降級、略過廠商對電腦安裝的確認)。
+     這些選項預設全部關閉。</p>
+
+  <h2>已安裝的應用程式</h2>
+  <p>「已安裝 App」頁面會讀取有桌面入口的應用程式清單與其版本、權限、大小、安裝來源等資訊,
+     只用於在裝置上顯示,以及執行你要求的匯出或解除安裝。匯出的檔案存放在你選擇的位置。</p>
+
+  <h2>本機資料</h2>
+  <p>Kizstall 在你的裝置上儲存:</p>
+  <ul>
+    <li>偏好設定,例如安裝引擎、語言、主題色、安裝選項,以及你勾選過的分包語言</li>
+    <li>安裝紀錄,最多 200 筆:時間、應用程式名稱、套件名稱、版本、格式、分包數量、
+        成功與否及失敗原因。你可以在安裝紀錄頁面清除</li>
+  </ul>
+  <p>當來源檔案無法直接讀取時,Kizstall 可能在快取區暫存一份副本,用完即刪除,
+     下次啟動時也會再清理一次。</p>
+  <p>Kizstall 已設定為不參與 Android 的雲端備份與換機轉移,上述資料不會隨系統備份離開裝置。
+     廠商自家的換機工具是否遵循這項設定,由該工具決定。</p>
+  <p>解除安裝 Kizstall 會移除它在裝置上的資料。</p>
+
+  <h2>聯絡方式</h2>
+  <p>有任何疑問,請寄信到本應用程式 Google Play 商店頁面所列的開發人員聯絡信箱。</p>
+
+  <hr>
+
+  <h1>Kizstall Privacy Policy</h1>
+  <p class="sub">KizakiWorks · Last updated: 30 November 2026</p>
+
+  <div class="card">
+    <p><strong>KizakiWorks collects no personal data through Kizstall.</strong></p>
+    <p>Kizstall's <code>AndroidManifest.xml</code> declares no
+       <code>android.permission.INTERNET</code>, so Android forbids the app from opening any
+       network connection: it cannot upload anything itself. It also stays out of Android's system
+       backup.</p>
+  </div>
+
+  <h2>What this app does not do</h2>
+  <ul>
+    <li>No personal information, device identifiers, or usage analytics are collected</li>
+    <li>No advertising, analytics, or trackers are included</li>
+    <li>The packages you select, and their contents, are never uploaded</li>
+    <li>No data is shared with any third party</li>
+  </ul>
+
+  <h2>Permissions this app uses</h2>
+  <ul>
+    <li><strong>Install unknown apps</strong> (<code>REQUEST_INSTALL_PACKAGES</code>) — the core
+        function: installing the packages you choose.</li>
+    <li><strong>Request uninstall</strong> (<code>REQUEST_DELETE_PACKAGES</code>) — removing the
+        apps you pick on the installed apps page.</li>
+    <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>,
+        <code>FOREGROUND_SERVICE_DATA_SYNC</code>) — keeps the process alive while a large file is
+        installed or exported, so switching apps does not abort it.</li>
+    <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>) — shows install and export
+        progress.</li>
+    <li><strong>Read external storage</strong> (<code>READ_EXTERNAL_STORAGE</code>, Android 12L and
+        below only) — reads packages handed over by older file managers.</li>
+    <li><strong>Shizuku</strong> (<code>moe.shizuku.manager.permission.API_V23</code>) — used only
+        if you choose the Shizuku engine and grant it.</li>
+  </ul>
+
+  <h2>Install engines</h2>
+  <ul>
+    <li><strong>Standard (default)</strong> — installs and removals pass through Android's own
+        confirmation dialog.</li>
+    <li><strong>Shizuku and Root (optional)</strong> — used only after you choose and grant them.
+        Installs and removals run with that grant and may show no system dialog; before removing
+        anything, Kizstall lists it and asks you to confirm. The grant is used to install, uninstall
+        and place data (OBB) files; Root is also used to check the grant and, if you turn it on, to
+        set Kizstall as the default installer.</li>
+  </ul>
+  <p>Some advanced install options relax system checks (for example allowing a downgrade, or
+     skipping a maker's confirmation for computer installs). All of them are off by default.</p>
+
+  <h2>Installed apps</h2>
+  <p>The installed apps page reads the list of apps that have a launcher entry, with details such as
+     version, permissions, size and install source. They are only shown on your device and used for
+     the export or removal you ask for. Exported files go where you choose.</p>
+
+  <h2>Data on your device</h2>
+  <p>Kizstall stores on your device:</p>
+  <ul>
+    <li>preferences, such as install engine, language, theme colour, install options and the split
+        languages you have picked</li>
+    <li>an install history of up to 200 entries: time, app name, package name, version, format,
+        number of splits, success and failure reason. You can clear it on the history page</li>
+  </ul>
+  <p>When a source file cannot be read directly, a temporary copy may be written to the app cache.
+     It is deleted once finished with, and the cache is cleared again at the next launch.</p>
+  <p>Kizstall is set to stay out of Android's cloud backup and device transfer, so this data does
+     not leave your device through them. Whether a phone maker's own migration tool honours that
+     setting is up to the tool.</p>
+  <p>Uninstalling Kizstall removes its data from the device.</p>
+
+  <h2>Contact</h2>
+  <p>For questions, email the developer contact address listed on the app's Google Play page.</p>
+
+  <footer>Kizstall is a free app published by KizakiWorks.</footer>
+
+</main>
+</body>
+</html>

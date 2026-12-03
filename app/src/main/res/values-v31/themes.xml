@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The system's launch screen carries no logo: it only knows the default one, which
+         flashed teal over every other theme colour. -->
+    <style name="Theme.ApksInstaller" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:colorBackground">@color/window_background</item>
+        <item name="android:windowSplashScreenBackground">@color/window_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+    <style name="Theme.ApksInstaller.Teal">
+        <item name="android:windowBackground">@color/window_teal</item>
+        <item name="android:colorBackground">@color/window_teal</item>
+        <item name="android:windowSplashScreenBackground">@color/window_teal</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+    <style name="Theme.ApksInstaller.Cobalt">
+        <item name="android:windowBackground">@color/window_cobalt</item>
+        <item name="android:colorBackground">@color/window_cobalt</item>
+        <item name="android:windowSplashScreenBackground">@color/window_cobalt</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+    <style name="Theme.ApksInstaller.Violet">
+        <item name="android:windowBackground">@color/window_violet</item>
+        <item name="android:colorBackground">@color/window_violet</item>
+        <item name="android:windowSplashScreenBackground">@color/window_violet</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+    <style name="Theme.ApksInstaller.Coral">
+        <item name="android:windowBackground">@color/window_coral</item>
+        <item name="android:colorBackground">@color/window_coral</item>
+        <item name="android:windowSplashScreenBackground">@color/window_coral</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+    </style>
+</resources>
