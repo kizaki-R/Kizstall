@@ -6,6 +6,10 @@
 
 Android split-package 安裝器。在檔案管理器點開 `.apk` / `.apks` / `.xapk` / `.apkm` / `.zip` 時,可以直接用本 App 安裝。
 
+## 下載
+
+到 [Releases](https://github.com/kizaki-R/Kizstall/releases/latest) 下載簽章好的 APK,需要 Android 8.0 以上。
+
 ## 核心設計
 
 **內容偵測,不信副檔名。** 任何檔案一律當 ZIP 打開,由內容物判斷格式。判定邏輯抽在 [`ArchiveFormatDetector`](app/src/main/java/com/kizakiworks/kizstall/core/ArchiveFormatDetector.kt),是純函式,因此「內容決定格式」這條核心規則有單元測試守著,不需要裝置也不需要真實檔案:
@@ -143,7 +147,7 @@ Android Studio 開啟即可,或:
 
 ```
 gradlew.bat assembleDebug
-gradlew.bat testDebugUnitTest    # 87 個測試
+gradlew.bat testDebugUnitTest    # 90 個測試
 gradlew.bat assembleRelease
 ```
 

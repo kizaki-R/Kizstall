@@ -31,6 +31,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -46,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -275,7 +277,14 @@ fun SettingsScreen(
             Spacer(Modifier.height(24.dp))
             SectionTitle(R.string.settings_about)
             FeatureCard {
-                AboutRow(R.string.about_version, "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                // The browser does the loading; this app still has no network permission.
+                val uriHandler = LocalUriHandler.current
+                AboutRow(
+                    R.string.about_version,
+                    "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                    onClickLabel = stringResource(R.string.about_open_releases),
+                    onClick = { runCatching { uriHandler.openUri(RELEASES_URL) } },
+                )
                 AboutRow(R.string.about_package, BuildConfig.APPLICATION_ID)
                 Text(
                     stringResource(R.string.about_no_network),
@@ -283,6 +292,12 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                OutlinedButton(
+                    onClick = { runCatching { uriHandler.openUri(AUTHOR_URL) } },
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                ) {
+                    Text(stringResource(R.string.about_author_github))
+                }
             }
 
             // Clears the floating navigation bar.
@@ -335,15 +350,32 @@ private fun accentName(accent: Accent): Int = when (accent) {
 }
 
 @Composable
-private fun AboutRow(labelRes: Int, value: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+private fun AboutRow(
+    labelRes: Int,
+    value: String,
+    onClickLabel: String? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    val click = if (onClick == null) Modifier
+    else Modifier.clickable(onClickLabel = onClickLabel, onClick = onClick)
+    Row(
+        Modifier.fillMaxWidth().then(click).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             stringResource(labelRes),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.width(110.dp),
         )
-        Text(value, style = MaterialTheme.typography.bodyMedium)
+        Text(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        if (onClick != null) {
+            Icon(
+                Icons.AutoMirrored.Outlined.ArrowForward,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -446,6 +478,9 @@ private fun InstallerSourceRow(current: String?, enabled: Boolean, onChange: (St
         }
     }
 }
+
+private const val AUTHOR_URL = "https://github.com/kizaki-R"
+private const val RELEASES_URL = "https://github.com/kizaki-R/Kizstall/releases"
 
 /** A brand name, the same in every language. */
 private const val PLAY_NAME = "Google Play"
