@@ -178,3 +178,8 @@ Kizstall 的產品定位因此是:**本機能做的全部做到最好,需要連�
 - 加密版 APKM —— 偵測並說明清楚即可
 - 自動掃描下載資料夾 —— Android 13 起這需要 `MANAGE_EXTERNAL_STORAGE`。那是 Play 高度審查的權限,
   而且直接牴觸本專案「權限越少越好」的定位。從檔案管理器點開已經夠用了
+
+## 授權
+
+以 [Apache License 2.0](LICENSE) 授權。依授權條款第 4(d) 節,衍生作品與分支必須保留 [NOTICE](NOTICE) 中的出處標示。
+第三方元件與字型的授權列在 NOTICE 與 `third_party/`。

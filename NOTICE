@@ -1,0 +1,36 @@
+Kizstall
+Copyright 2026 kizaki-R / Kizaki Works (https://github.com/kizaki-R)
+Repository: https://github.com/kizaki-R/Kizstall
+
+This product includes original design and source code developed by
+kizaki-R (Kizaki Works) for Kizstall.
+
+In accordance with Section 4(d) of the Apache License, Version 2.0, any derivative
+work or fork must retain this NOTICE file and preserve attribution to the original
+Kizstall project and author (kizaki-R / Kizaki Works).
+
+Third-Party Notices and Attribution
+===================================
+
+1. Shizuku API
+   - Artifacts: dev.rikka.shizuku:api, dev.rikka.shizuku:provider
+   - Source: https://github.com/RikkaApps/Shizuku-API
+   - Copyright (c) 2021 RikkaW
+   - License: MIT License (third_party/shizuku-api/LICENSE.txt)
+
+2. Apache Commons Compress
+   - Source: https://commons.apache.org/proper/commons-compress/
+   - Copyright The Apache Software Foundation
+   - License: Apache License 2.0
+
+3. Bricolage Grotesque (font)
+   - Source: https://github.com/ateliertriay/bricolage
+   - Copyright 2022 The Bricolage Grotesque Project Authors
+   - License: SIL Open Font License 1.1 (third_party/fonts/BricolageGrotesque-OFL.txt)
+
+4. Kotlin, kotlinx.coroutines, AndroidX & Jetpack Compose
+   - License: Apache License 2.0
+
+Trademark Notice:
+"Android" and "Google Play" are trademarks of Google LLC.
+Kizstall is an independent project and is not affiliated with or endorsed by Google LLC.
