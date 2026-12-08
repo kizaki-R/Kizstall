@@ -98,10 +98,11 @@
     <string name="install_failed">Install failed</string>
 
     <string name="settings_about">About</string>
-    <string name="about_version">Version</string>
+    <string name="about_version" translatable="false">Version</string>
     <string name="about_open_releases">Open the releases page</string>
-    <string name="about_author_github">Author on GitHub</string>
-    <string name="about_package">Package</string>
+    <string name="about_author" translatable="false">Author</string>
+    <string name="about_open_author">Open the GitHub profile of the author</string>
+    <string name="about_package" translatable="false">Package</string>
     <string name="about_engine_hint">Advanced options apply to the Shizuku and Root engines only.</string>
     <string name="about_no_network">This app declares no network permission. Nothing it reads can leave the device.</string>
 

@@ -31,7 +31,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -285,6 +284,12 @@ fun SettingsScreen(
                     onClickLabel = stringResource(R.string.about_open_releases),
                     onClick = { runCatching { uriHandler.openUri(RELEASES_URL) } },
                 )
+                AboutRow(
+                    R.string.about_author,
+                    AUTHOR_NAME,
+                    onClickLabel = stringResource(R.string.about_open_author),
+                    onClick = { runCatching { uriHandler.openUri(AUTHOR_URL) } },
+                )
                 AboutRow(R.string.about_package, BuildConfig.APPLICATION_ID)
                 Text(
                     stringResource(R.string.about_no_network),
@@ -292,12 +297,6 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                OutlinedButton(
-                    onClick = { runCatching { uriHandler.openUri(AUTHOR_URL) } },
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-                ) {
-                    Text(stringResource(R.string.about_author_github))
-                }
             }
 
             // Clears the floating navigation bar.
@@ -479,6 +478,7 @@ private fun InstallerSourceRow(current: String?, enabled: Boolean, onChange: (St
     }
 }
 
+private const val AUTHOR_NAME = "Kizaki"
 private const val AUTHOR_URL = "https://github.com/kizaki-R"
 private const val RELEASES_URL = "https://github.com/kizaki-R/Kizstall/releases"
 

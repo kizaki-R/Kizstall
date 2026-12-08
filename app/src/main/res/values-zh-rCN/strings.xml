@@ -99,10 +99,8 @@
     <string name="install_failed">安装失败</string>
 
     <string name="settings_about">关于</string>
-    <string name="about_version">版本</string>
     <string name="about_open_releases">打开版本发布页</string>
-    <string name="about_author_github">作者的 GitHub</string>
-    <string name="about_package">包名</string>
+    <string name="about_open_author">打开作者的 GitHub 页面</string>
     <string name="about_engine_hint">高级选项仅在 Shizuku 与 Root 引擎下生效。</string>
     <string name="about_no_network">本应用不声明任何网络权限,读到的内容不可能离开这台设备。</string>
 
